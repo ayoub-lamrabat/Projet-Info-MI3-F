@@ -102,11 +102,14 @@ void ajouter_info(Chainon *c,int type,int genre){
 		while ((z = getchar()) != '\n' && z != EOF) {}
 		printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: : \n");
 	}
+	Chainon* current=
 	int pos = anneechoix - 2005;
-	printf("nombre accident sur l annee %d : %d \n ", anneechoix ,tab[pos].nb_accident);
-	printf("nombre d indemnes sur l annee %d : %d \n", anneechoix ,tab[pos].indemnes);
-	printf("nombre de tues sur l annee %d : %d \n", anneechoix ,tab[pos].tues);
-	printf("nombre de blesse grave sur l annee %d : %d \n", anneechoix ,tab[pos].blesse_grave);
-	printf("nombre de blesse leger sur l annee %d : %d \n", anneechoix ,tab[pos].blesse_leger);
+	printf("nombre de conducteurs impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.conducteur);
+	printf("nombre de passagers impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.passager);
+	printf("nombre de pietons impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.pieton);
+	printf("nombre d'hommes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.homme);
+	printf("nombre de femmes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.femme);
+	printf("nombre d'autres genres impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.autre_genre);
+
 return 0;	
 } 		
