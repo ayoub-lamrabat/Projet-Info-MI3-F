@@ -47,10 +47,38 @@ void ajouter_info(Chainon *c,int type,int genre){
 
 
 int affiche_age(){
+	
 	int annee1;
 	int type;
 	int genre;
 	int birth;
+
+	
+	printf("==================================================================== \n");
+	printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: \n");
+	printf("==================================================================== \n");
+	while (1) {
+		if ( scanf("%d", &agechoix) == 1 && agechoix >= 0 && agechoix <= 120) {
+		break;
+		}
+		int z;
+		while ((z = getchar()) != '\n' && z != EOF) {}
+		printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: : \n");
+	}
+	printf("==================================================================== \n");
+	printf("CHOISIR LE GENRE DONT VOUS VOULEZ LES STATISTIQUES  \n");
+	printf("==================================================================== \n");
+	printf("1:HOMME \n 2:FEMME \n 3:AUTRES \n 0:TOUS \n")
+	while (1) {
+		if ( scanf("%d", &genrechoix) == 1 && genrechoix >= 0 &&  genrechoix <= 3) {
+		break;
+		}
+		int z;
+		while ((z = getchar()) != '\n' && z != EOF) {}
+		printf("CHOISIR LE GENRE DONT VOUS VOULEZ LES STATISTIQUES : \n");
+	}
+
+
 	
 	FILE * f = NULL ;
 	f = fopen("test.csv", "r");
