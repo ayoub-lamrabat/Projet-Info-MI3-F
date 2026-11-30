@@ -101,7 +101,7 @@ int affiche_age(){
 		
 	continue ;
 		}
-	}
+	
 		
 		if(annee1>= 2005 && annee1 <= 2024){
 			int age1=annee1-birth;
@@ -128,7 +128,7 @@ int affiche_age(){
 				}
 			}
 		}
-				
+	}	
 
 
 	
