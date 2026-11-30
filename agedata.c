@@ -77,6 +77,18 @@ int affiche_age(){
 		while ((z = getchar()) != '\n' && z != EOF) {}
 		printf("CHOISIR LE GENRE DONT VOUS VOULEZ LES STATISTIQUES : \n");
 	}
+	printf("==================================================================== \n");
+	printf("CHOISIR LE TYPE DONT VOUS VOULEZ LES STATISTIQUES  \n");
+	printf("==================================================================== \n");
+	printf("1:CONDUCTEUR \n 2:PASSAGER \n 3:PIETON \n 0:TOUS \n")
+	while (1) {
+		if ( scanf("%d", &typechoix) == 1 && typechoix >= 0 &&  typechoix <= 3) {
+		break;
+		}
+		int z;
+		while ((z = getchar()) != '\n' && z != EOF) {}
+		printf("CHOISIR LE GENRE DONT VOUS VOULEZ LES STATISTIQUES : \n");
+	}
 
 
 	
