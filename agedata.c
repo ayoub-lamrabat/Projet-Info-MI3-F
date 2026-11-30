@@ -131,19 +131,7 @@ int affiche_age(){
 				
 
 
-	printf("==================================================================== \n");
-	printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: \n");
-	printf("==================================================================== \n");
-	int ret;
-	while (1) {
-		ret = scanf("%d", &agechoix);
-		if (ret == 1 && agechoix >= 0 && agechoix <= 120) {
-		break;
-		}
-		int z;
-		while ((z = getchar()) != '\n' && z != EOF) {}
-		printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: : \n");
-	}
+	
 	Chainon* c=pliste;
 	int pos = anneechoix - 2005;
 	while(c!=NULL){
