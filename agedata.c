@@ -46,7 +46,7 @@ void ajouter_info(Chainon *c,int type,int genre){
 }
 
 
-
+int affiche_age(){
 	int annee1;
 	int type;
 	int genre;
@@ -60,14 +60,15 @@ void ajouter_info(Chainon *c,int type,int genre){
 		if (sscanf(ligne, "%d;%*d;%*[^;];%*d;%d;%*d;%d;%d",&annee1, &type, &genre,&birth ) != 4 || (type != 1 && type !=2 && type != 3 )||(genre != 0 && genre !=1 && genre != 2 )){
 		
 	continue ;
-		
+		}
 	}
 		
 		if(annee1>= 2005 && annee1 <= 2024){
-		int age1=annee1-birth;
+			int age1=annee1-birth;
 			int trouve=0;
 			if(pliste==NULL){
-				pliste=creationChainon(age1);}
+				pliste=creationChainon(age1);
+				}
 			Chainon *courant=pliste;
 			while(courant!=NULL){
 				if(courant->valeur.age==age1){
@@ -86,6 +87,7 @@ void ajouter_info(Chainon *c,int type,int genre){
 				pliste=pliste->suivant;
 				}
 			}
+		}
 				
 
 
@@ -112,7 +114,9 @@ void ajouter_info(Chainon *c,int type,int genre){
 	printf("nombre d'hommes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.homme);
 	printf("nombre de femmes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.femme);
 	printf("nombre d'autres genres impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.autre_genre);
-		}
+	return 0;
+	}
+		
 	else{
 		printf("Age introuvable");}
 
