@@ -102,14 +102,23 @@ void ajouter_info(Chainon *c,int type,int genre){
 		while ((z = getchar()) != '\n' && z != EOF) {}
 		printf("CHOISIR L'AGE DONT VOUS VOULEZ LES STATISTIQUES: : \n");
 	}
-	Chainon* current=
+	Chainon* c=pliste;
 	int pos = anneechoix - 2005;
+	while(c!=NULL){
+		if(c->valeur.age==agechoix){
 	printf("nombre de conducteurs impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.conducteur);
 	printf("nombre de passagers impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.passager);
 	printf("nombre de pietons impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.pieton);
 	printf("nombre d'hommes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.homme);
 	printf("nombre de femmes impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.femme);
 	printf("nombre d'autres genres impliqué dans un accident sur cette tranche d'age %d : %d \n ", agechoix ,c->valeur.autre_genre);
+		}
+	else{
+		printf("Age introuvable");}
+
+
+		
+	c=c->suivant;}
 
 return 0;	
 } 		
