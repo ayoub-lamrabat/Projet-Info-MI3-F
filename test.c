@@ -142,7 +142,7 @@ static void afficher_pyramide(const Chainon *tete, int filtre_type, int filtre_g
     for (const Chainon *c = tete; c != NULL; c = c->suivant) {
         unsigned int nb = compter_filtre(&c->valeur, filtre_type, filtre_genre);
         double pct = (100.0 * (double)nb) / (double)total_global;
-        int barres = (int)(pct / 0.5); /* 1 '#' = 0.5% (ajuste facilement l'échelle) */
+        int barres = (int)(pct / 0.5);
         if (barres > 80) {
             barres = 80;
         }
@@ -152,6 +152,14 @@ static void afficher_pyramide(const Chainon *tete, int filtre_type, int filtre_g
         for (int i = 0; i < barres; i++) {
             putchar('#');
         }
+
+        if (filtre_type == 0) {
+            unsigned int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
+            unsigned int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
+            unsigned int nb_piet = somme_type_sur_filtre_genre(&c->valeur, 3, filtre_genre);
+            printf("  [Cond:%u Pass:%u Piet:%u]", nb_cond, nb_pass, nb_piet);
+        }
+
         putchar('\n');
     }
 }
