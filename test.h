@@ -19,12 +19,7 @@ typedef struct Chainon {
     struct Chainon *suivant;
 } Chainon;
 
-/**
- * Charge les données du CSV dans une liste chaînée triée par âge,
- * applique les filtres de genre et de type d'usager, et affiche la
- * pyramide des âges (pourcentages par âge).
- * Retourne 0 en cas de succès, -1 en cas d'erreur.
- */
+
 int run_age_data(const char *chemin_csv);
 
 #endif
