@@ -24,7 +24,6 @@ static Chainon *creation_chainon(unsigned char age) {
     return c;
 }
 
-/* Insère un nouveau chaînon en gardant la liste triée par âge croissant */
 static Chainon *inserer_trie(Chainon *tete, Chainon *nouveau) {
     if (tete == NULL || nouveau->valeur.age < tete->valeur.age) {
         nouveau->suivant = tete;
