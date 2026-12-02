@@ -22,7 +22,7 @@ int main(){
 		tabinfos();		//fichier annee 
 	}
 	if (a==2){
-		run_age_data();		//fichier age
+		run_age_data("cy_crash_tech_small_shuffled.csv");		//fichier age
 	}
 	if (a==3){
 				//crash data
