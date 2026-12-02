@@ -20,6 +20,9 @@ static Chainon *creation_chainon(char age) {
     c->valeur.piet_homme = 0;
     c->valeur.piet_femme = 0;
     c->valeur.piet_autre = 0;
+    c->valeur.autre_homme = 0;
+    c->valeur.autre_femme = 0;
+    c->valeur.autre_autre = 0;
     c->suivant = NULL;
     return c;
 }
@@ -44,7 +47,11 @@ static void ajouter_info(Chainon *c, int type, int genre) {
     if (c == NULL) {
         return;
     }
-
+    if (type == 0) {
+        if (genre == 1) c->valeur.autre_homme++;
+        else if (genre == 2) c->valeur.autre_femme++;
+        else c->valeur.autre_autre++;
+        }
     if (type == 1) {
         if (genre == 1) c->valeur.cond_homme++;
         else if (genre == 2) c->valeur.cond_femme++;
@@ -59,6 +66,7 @@ static void ajouter_info(Chainon *c, int type, int genre) {
         else c->valeur.piet_autre++;
     }
 }
+
 
 static void liberer_liste(Chainon *tete) {
     while (tete != NULL) {
@@ -82,7 +90,7 @@ static int lire_choix_borne( char *message, int min, int max) {
 }
 
 /* Compte les victimes d'un chaînon selon filtre_type et filtre_genre :
- * filtre_type  : 0 = tous, 1 = conducteur, 2 = passager, 3 = piéton
+ * filtre_type  : 0 = tous, 1 = conducteur, 2 = passager, 3 = piéton , 4 = autre
  * filtre_genre : 0 = tous, 1 = homme, 2 = femme, 3 = autres
  */
 static int compter_filtre(StatsAge *s, int filtre_type, int filtre_genre) {
@@ -103,7 +111,11 @@ static int compter_filtre(StatsAge *s, int filtre_type, int filtre_genre) {
         if (filtre_genre == 0 || filtre_genre == 2) total += s->piet_femme;
         if (filtre_genre == 0 || filtre_genre == 3) total += s->piet_autre;
     }
-
+    if (filtre_type == 0 || filtre_type == 4) {
+        if (filtre_genre == 0 || filtre_genre == 1) total += s->autre_homme;
+        if (filtre_genre == 0 || filtre_genre == 2) total += s->autre_femme;
+        if (filtre_genre == 0 || filtre_genre == 3) total += s->autre_autre;
+    }
     return total;
 }
 static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
@@ -151,6 +163,20 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 		return c->piet_autre + c->piet_homme + c->piet_femme;
 		}
 	}
+	if(a == 4){
+		if(filtre_genre == 1){
+		return c->autre_homme;
+		}
+		if(filtre_genre == 2){
+		return c->autre_femme;
+		}
+		if(filtre_genre == 3){
+		return c->autre_autre;
+		}
+		if(filtre_genre == 0){
+		return c->autre_autre + c->autre_homme + c->autre_femme;
+		}
+	}
 	return 0;
 }
 		
@@ -165,9 +191,10 @@ static char *libelle_genre(int g) {
 
 static char *libelle_type(int t) {
     if (t == 0) return "TOUS";
-    if (t == 1) return "CONDUCTEUR";
+    if (t == 1) return "CONDUCTEUR"; 
     if (t == 2) return "PASSAGER";
-    return "PIETON";
+    if (t == 3) return "PIETON";
+    return "AUTRE";
 }
 
 static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, int age_cible) {
@@ -205,7 +232,8 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
            int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
            int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
            int nb_piet = somme_type_sur_filtre_genre(&c->valeur, 3, filtre_genre);
-           printf("  [Cond:%d Pass:%d Piet:%d]", nb_cond, nb_pass, nb_piet);
+           int nb_autre = somme_type_sur_filtre_genre(&c->valeur, 4, filtre_genre);
+           printf("  [Cond:%d Pass:%d Piet:%d Autre:%d]", nb_cond, nb_pass, nb_piet, nb_autre);
         }
 
         putchar('\n');
@@ -235,9 +263,9 @@ int run_age_data(char *chemin_csv) {
     int filtre_type = lire_choix_borne(
         "\n====================================================================\n"
         "CHOISIR LE TYPE D'USAGER\n"
-        "0: TOUS | 1: CONDUCTEUR | 2: PASSAGER | 3: PIETON\n"
+        "0: TOUS | 1: CONDUCTEUR | 2: PASSAGER | 3: PIETON | 4: AUTRE \n"
         "Votre choix : ",
-        0, 3
+        0, 4
     );
 
     int age_cible = lire_choix_borne(
@@ -265,7 +293,7 @@ int run_age_data(char *chemin_csv) {
         if (sscanf(ligne, "%d;%*[^;];%*[^;];%*d;%d;%*d;%d;%d", &annee, &type, &genre, &birth) != 4) {
             continue;
         }
-        if (annee < 2005 || annee > 2024 || type < 1 || type > 3) {
+        if (annee < 2005 || annee > 2024 || type < 0 || type > 3) {
             continue;
         }
 
