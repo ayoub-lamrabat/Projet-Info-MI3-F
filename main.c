@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "YEAR_DATA.h"
+#include "AGE_DATA.h"
 
 int main(){
 	printf("==================================================================== \n");
