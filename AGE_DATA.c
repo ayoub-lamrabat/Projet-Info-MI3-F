@@ -117,6 +117,10 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 		if(filtre_genre == 3){
 		return c->cond_autre;
 		}
+		if(filtre_genre == 0){
+		return c->cond_autre + c->cond_homme + c->cond_femme;
+		}
+		
 	}
 	if(a == 2){
 		if(filtre_genre == 1){
@@ -128,6 +132,10 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 		if(filtre_genre == 3){
 		return c->pass_autre;
 		}
+		if(filtre_genre == 0){
+		return c->pass_autre + c->pass_homme + c->pass_femme;
+		}
+		
 	}
 	if(a == 3){
 		if(filtre_genre == 1){
@@ -138,6 +146,9 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 		}
 		if(filtre_genre == 3){
 		return c->piet_autre;
+		}
+		if(filtre_genre == 0){
+		return c->piet_autre + c->piet_homme + c->piet_femme;
 		}
 	}
 	return 0;
@@ -296,4 +307,3 @@ int run_age_data(char *chemin_csv) {
 
     return 0;
 }
-
