@@ -106,8 +106,8 @@ static int compter_filtre(StatsAge *s, int filtre_type, int filtre_genre) {
 
     return total;
 }
-static int somme_type_sur_filtre_genre(StatsAge* c,int filtre_type, int filtre_genre){
-	if(filtre_type == 1){
+static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
+	if(a == 1){
 		if(filtre_genre == 1){
 		return c->cond_homme;
 		}
@@ -118,7 +118,7 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int filtre_type, int filtre_g
 		return c->cond_autre;
 		}
 	}
-	if(filtre_type == 2){
+	if(a == 2){
 		if(filtre_genre == 1){
 		return c->pass_homme;
 		}
@@ -129,7 +129,7 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int filtre_type, int filtre_g
 		return c->pass_autre;
 		}
 	}
-	if(filtre_type == 3){
+	if(a == 3){
 		if(filtre_genre == 1){
 		return c->piet_homme;
 		}
