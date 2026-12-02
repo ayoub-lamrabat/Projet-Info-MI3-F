@@ -296,6 +296,4 @@ int run_age_data(char *chemin_csv) {
 
     return 0;
 }
-int main(){
-	run_age_data("cy_crash_tech_small_shuffled.csv");
-}
+
