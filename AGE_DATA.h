@@ -20,6 +20,6 @@ typedef struct Chainon {
 } Chainon;
 
 
-int run_age_data();
+int run_age_data(char*chemin.csv);
 
 #endif
