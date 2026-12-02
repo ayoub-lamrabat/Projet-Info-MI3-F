@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "age_data.h"
+#include "test.h"
 
 #define TAILLE_LIGNE 512
 #define AGE_MAX 120
 
-static Chainon *creation_chainon(unsigned char age) {
+static Chainon *creation_chainon(char age) {
     Chainon *c = malloc(sizeof(Chainon));
     if (c == NULL) {
         return NULL;
@@ -68,7 +68,7 @@ static void liberer_liste(Chainon *tete) {
     }
 }
 
-static int lire_choix_borne(const char *message, int min, int max) {
+static int lire_choix_borne( char *message, int min, int max) {
     int valeur;
     while (1) {
         printf("%s", message);
@@ -85,8 +85,8 @@ static int lire_choix_borne(const char *message, int min, int max) {
  * filtre_type  : 0 = tous, 1 = conducteur, 2 = passager, 3 = piéton
  * filtre_genre : 0 = tous, 1 = homme, 2 = femme, 3 = autres
  */
-static unsigned int compter_filtre(const StatsAge *s, int filtre_type, int filtre_genre) {
-    unsigned int total = 0;
+static int compter_filtre(StatsAge *s, int filtre_type, int filtre_genre) {
+    int total = 0;
 
     if (filtre_type == 0 || filtre_type == 1) {
         if (filtre_genre == 0 || filtre_genre == 1) total += s->cond_homme;
@@ -106,24 +106,62 @@ static unsigned int compter_filtre(const StatsAge *s, int filtre_type, int filtr
 
     return total;
 }
-
-static const char *libelle_genre(int g) {
+static int somme_type_sur_filtre_genre(StatsAge* c,int filtre_type, int filtre_genre){
+	if(filtre_type == 1){
+		if(filtre_genre == 1){
+		return c->cond_homme;
+		}
+		if(filtre_genre == 2){
+		return c->cond_femme;
+		}
+		if(filtre_genre == 3){
+		return c->cond_autre;
+		}
+	}
+	if(filtre_type == 2){
+		if(filtre_genre == 1){
+		return c->pass_homme;
+		}
+		if(filtre_genre == 2){
+		return c->pass_femme;
+		}
+		if(filtre_genre == 3){
+		return c->pass_autre;
+		}
+	}
+	if(filtre_type == 3){
+		if(filtre_genre == 1){
+		return c->piet_homme;
+		}
+		if(filtre_genre == 2){
+		return c->piet_femme;
+		}
+		if(filtre_genre == 3){
+		return c->piet_autre;
+		}
+	}
+	return 0;
+}
+		
+		
+		
+static char *libelle_genre(int g) {
     if (g == 0) return "TOUS";
     if (g == 1) return "HOMME";
     if (g == 2) return "FEMME";
     return "AUTRES";
 }
 
-static const char *libelle_type(int t) {
+static char *libelle_type(int t) {
     if (t == 0) return "TOUS";
     if (t == 1) return "CONDUCTEUR";
     if (t == 2) return "PASSAGER";
     return "PIETON";
 }
 
-static void afficher_pyramide(const Chainon *tete, int filtre_type, int filtre_genre, int age_cible) {
-    unsigned long total_global = 0;
-    for (const Chainon *c = tete; c != NULL; c = c->suivant) {
+static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, int age_cible) {
+    long total_global = 0;
+    for (Chainon *c = tete; c != NULL; c = c->suivant) {
         total_global += compter_filtre(&c->valeur, filtre_type, filtre_genre);
     }
 
@@ -138,8 +176,8 @@ static void afficher_pyramide(const Chainon *tete, int filtre_type, int filtre_g
         return;
     }
 
-    for (const Chainon *c = tete; c != NULL; c = c->suivant) {
-        unsigned int nb = compter_filtre(&c->valeur, filtre_type, filtre_genre);
+    for ( Chainon *c = tete; c != NULL; c = c->suivant) {
+        int nb = compter_filtre(&c->valeur, filtre_type, filtre_genre);
         double pct = (100.0 * (double)nb) / (double)total_global;
         int barres = (int)(pct / 0.5);
         if (barres > 80) {
@@ -153,17 +191,17 @@ static void afficher_pyramide(const Chainon *tete, int filtre_type, int filtre_g
         }
 
         if (filtre_type == 0) {
-            unsigned int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
-            unsigned int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
-            unsigned int nb_piet = somme_type_sur_filtre_genre(&c->valeur, 3, filtre_genre);
-            printf("  [Cond:%u Pass:%u Piet:%u]", nb_cond, nb_pass, nb_piet);
+           int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
+           int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
+           int nb_piet = somme_type_sur_filtre_genre(&c->valeur, 3, filtre_genre);
+           printf("  [Cond:%u Pass:%u Piet:%u]", nb_cond, nb_pass, nb_piet);
         }
 
         putchar('\n');
     }
 }
 
-int run_age_data(const char *chemin_csv) {
+int run_age_data(char *chemin_csv) {
     if (chemin_csv == NULL) {
         fprintf(stderr, "Erreur : chemin du fichier CSV manquant.\n");
         return -1;
@@ -224,7 +262,7 @@ int run_age_data(const char *chemin_csv) {
         if (age_calc < 0 || age_calc > AGE_MAX) {
             continue;
         }
-        unsigned char age = (unsigned char)age_calc;
+        int age = age_calc;
 
         Chainon *courant = pliste;
         Chainon *trouve = NULL;
@@ -257,4 +295,7 @@ int run_age_data(const char *chemin_csv) {
     liberer_liste(pliste);
 
     return 0;
+}
+int main(){
+	run_age_data(chemin_csv);
 }
