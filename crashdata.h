@@ -1,6 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-
+#ifndef CRASHDATA_H
+#define CRASHDATA_H
 typedef struct avl_struct
 {
     int valeur;             
@@ -8,3 +7,6 @@ typedef struct avl_struct
     struct avl_struct *fg;
     struct avl_struct *fd; 
 } AVL;
+
+
+#endif
