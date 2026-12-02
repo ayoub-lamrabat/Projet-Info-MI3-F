@@ -194,7 +194,7 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
            int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
            int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
            int nb_piet = somme_type_sur_filtre_genre(&c->valeur, 3, filtre_genre);
-           printf("  [Cond:%u Pass:%u Piet:%u]", nb_cond, nb_pass, nb_piet);
+           printf("  [Cond:%d Pass:%d Piet:%d]", nb_cond, nb_pass, nb_piet);
         }
 
         putchar('\n');
@@ -297,5 +297,5 @@ int run_age_data(char *chemin_csv) {
     return 0;
 }
 int main(){
-	run_age_data(chemin_csv);
+	run_age_data("cy_crash_tech_small_shuffled.csv");
 }
