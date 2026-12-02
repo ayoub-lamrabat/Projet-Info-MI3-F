@@ -22,7 +22,7 @@ int main(){
 		tabinfos();		//fichier annee 
 	}
 	if (a==2){
-				//fichier age
+		run_age_data();		//fichier age
 	}
 	if (a==3){
 				//crash data
