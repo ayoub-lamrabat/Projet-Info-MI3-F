@@ -1,3 +1,9 @@
+#ifndef AGEDATA_H
+#define AGEDATA_H
+
+
+
+
 typedef struct chainon
 {
   Agedata valeur;
@@ -14,3 +20,5 @@ int homme;
 int femme;
 int autre_genre;
 }Agedata
+
+#endif
