@@ -12,6 +12,9 @@ typedef struct {
     int piet_homme;
     int piet_femme;
     int piet_autre;
+    int autre_homme;
+    int autre_femme;
+    int autre_autre;
 } StatsAge;
 
 typedef struct Chainon {
@@ -20,6 +23,6 @@ typedef struct Chainon {
 } Chainon;
 
 
-int run_age_data(char*chemin.csv);
+int run_age_data(char*chemin_csv);
 
 #endif
