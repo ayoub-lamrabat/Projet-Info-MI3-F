@@ -27,7 +27,7 @@ int tabinfos(){
 	int severite ;
 	int coliden ;
 	FILE * f = NULL ;
-	f = fopen("test.csv", "r");
+	f = fopen("cy_crash_tech_small_shuffled.csv", "r");
 	Yeardata tab [NB_ANNEE];
 	initialiser_tab(tab) ;
 	char ligne[256] ;
