@@ -2,16 +2,16 @@
 #define AGE_DATA_H
 
 typedef struct {
-    unsigned char age;
-    unsigned int cond_homme;
-    unsigned int cond_femme;
-    unsigned int cond_autre;
-    unsigned int pass_homme;
-    unsigned int pass_femme;
-    unsigned int pass_autre;
-    unsigned int piet_homme;
-    unsigned int piet_femme;
-    unsigned int piet_autre;
+    char age;
+    int cond_homme;
+    int cond_femme;
+    int cond_autre;
+    int pass_homme;
+    int pass_femme;
+    int pass_autre;
+    int piet_homme;
+    int piet_femme;
+    int piet_autre;
 } StatsAge;
 
 typedef struct Chainon {
@@ -20,6 +20,6 @@ typedef struct Chainon {
 } Chainon;
 
 
-int run_age_data(const char *chemin_csv);
+int run_age_data();
 
 #endif
