@@ -197,16 +197,18 @@ static char *libelle_type(int t) {
     return "AUTRE";
 }
 
-static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, int age_cible) {
+static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, int age_cible,int inconnue) {
     long total_global = 0;
     for (Chainon *c = tete; c != NULL; c = c->suivant) {
         total_global += compter_filtre(&c->valeur, filtre_type, filtre_genre);
     }
-
+    int a= inconnue;
+    total_global+= a;
     printf("\n====================================================================\n");
     printf("PYRAMIDE DES AGES | GENRE : %s | TYPE : %s\n",
            libelle_genre(filtre_genre), libelle_type(filtre_type));
     printf("Total filtre : %lu victimes\n", total_global);
+    printf("Nombre de cas inconnue : %d victimes\n", inconnue);
     printf("====================================================================\n");
 
     if (total_global == 0) {
@@ -241,6 +243,8 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
 }
 
 int run_age_data(char *chemin_csv) {
+
+    int inconnue=0;
     if (chemin_csv == NULL) {
         fprintf(stderr, "Erreur : chemin du fichier CSV manquant.\n");
         return -1;
@@ -277,7 +281,7 @@ int run_age_data(char *chemin_csv) {
 
     Chainon *pliste = NULL;
     char ligne[TAILLE_LIGNE];
-
+ 
     if (fgets(ligne, sizeof(ligne), f) == NULL) {
         fprintf(stderr, "Erreur : fichier CSV vide ou illisible.\n");
         fclose(f);
@@ -290,13 +294,17 @@ int run_age_data(char *chemin_csv) {
         int genre = 0;
         int birth = 0;
 
-        if (sscanf(ligne, "%d;%*[^;];%*[^;];%*d;%d;%*d;%d;%d", &annee, &type, &genre, &birth) != 4) {
+        if (sscanf(ligne, "%d;%*d;%*d;%*d;%d;%*d;%d;%d", &annee, &type, &genre, &birth) != 4) {
             continue;
         }
         if (annee < 2005 || annee > 2024 || type < 0 || type > 3) {
             continue;
         }
-
+	if(birth< 1885 || birth>2024){
+		inconnue++;
+		continue;
+		}
+	
         int age_calc = annee - birth;
         if (age_calc < 0 || age_calc > AGE_MAX) {
             continue;
@@ -330,7 +338,7 @@ int run_age_data(char *chemin_csv) {
 
     fclose(f);
 
-    afficher_pyramide(pliste, filtre_type, filtre_genre, age_cible);
+    afficher_pyramide(pliste, filtre_type, filtre_genre, age_cible,inconnue);
     liberer_liste(pliste);
 
     return 0;
