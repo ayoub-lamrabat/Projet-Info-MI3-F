@@ -1,3 +1,86 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "CRASH_DATA.h"
+
+#define TAILLE_LIGNE 512
+
+#define CRASH_ANNEE_MIN 2005
+#define CRASH_ANNEE_MAX 2024
+#define CRASH_AGE_MAX 120
+#define ID_COLLISION_MAX 99999999            
+#define MULTIPLICATEUR_ANNEE 100000000
+
+
+ Vehicule *trouver_ou_creer_vehicule(NoeudAccident *acc, char *id, int trajet) {
+    Vehicule *courant = acc->vehicules;
+    Vehicule *dernier = NULL;
+
+    while (courant != NULL) {
+        if (strcmp(courant->id, id) == 0) {
+            if (courant->trajet <= 0 && trajet > 0) {
+                courant->trajet = trajet;
+            }
+            return courant;
+        }
+        dernier = courant;
+        courant = courant->suivant;
+    }
+
+    Vehicule *nouveau = malloc(sizeof(Vehicule));
+    if (nouveau == NULL) {
+        return NULL;
+    }
+    strcpy(nouveau->id, id);
+    nouveau->trajet = trajet;
+    nouveau->victimes = NULL;
+    nouveau->suivant = NULL;
+    if (dernier == NULL) {
+        acc->vehicules = nouveau;
+    } else {
+        dernier->suivant = nouveau;
+    }
+
+ int ajouter_victime(Vehicule *v, int age, int type, int genre, int gravite) {
+    Victime *nouvelle = malloc(sizeof(Victime));
+    if (nouvelle == NULL) {
+        return -1;
+    }
+    nouvelle->age = age;
+    nouvelle->type = type;
+    nouvelle->genre = genre;
+    nouvelle->gravite = gravite;
+    nouvelle->suivant = NULL;
+
+    if (v->victimes == NULL) {
+        v->victimes = nouvelle;
+    } else {
+        Victime *courant = v->victimes;
+        while (courant->suivant != NULL) {
+            courant = courant->suivant;
+        }
+        courant->suivant = nouvelle;
+    }
+    return 0;
+ }
+int hauteur(NoeudAccident *n) {
+    if (n == NULL) {
+        return 0;
+    }
+    return n->hauteur;
+}
+
+ void maj_hauteur(NoeudAccident *n) {
+    int hg = hauteur(n->gauche);
+    int hd = hauteur(n->droit);
+    if (hg > hd) {
+        n->hauteur = 1 + hg;
+    } else {
+        n->hauteur =1 + hd;
+    }
+}
+
+
 AVL* creerAVL(int e){
 	AVL* new=malloc(sizeof(AVL));
 	if(new==NULL){
