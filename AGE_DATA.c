@@ -225,7 +225,7 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
         }
 
         char marqueur = ((int)c->valeur.age == age_cible) ? '>' : ' ';
-        printf("%c Age %3u ans | %6u (%5.2f%%) | ", marqueur, c->valeur.age, nb, pct);
+        printf("%c Age %3d ans | %6d (%5.2f%%) | ", marqueur, c->valeur.age, nb, pct);
         for (int i = 0; i < barres; i++) {
             putchar('#');
         }
