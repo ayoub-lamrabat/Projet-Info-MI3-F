@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "YEAR_DATA.h"
 #include "AGE_DATA.h"
-
+#include "CRASH_DATA.h"
 int main(){
 	printf("==================================================================== \n");
 	printf("CHOISIR LE TYPE DE STATISTIQUE : \n");
@@ -22,10 +22,10 @@ int main(){
 		tabinfos();		//fichier annee 
 	}
 	if (a==2){
-		run_age_data("cy_crash_tech_small_shuffled.csv");		//fichier age
+		run_age_data("cy_crash_tech_big_sorted.csv");		//fichier age
 	}
 	if (a==3){
-				//crash data
+		run_crash_data("cy_crash_tech_big_sorted.csv");		//crash data
 	}
 	return 1;
 }
