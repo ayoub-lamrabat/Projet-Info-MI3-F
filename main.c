@@ -10,20 +10,20 @@ int main(int argc, char *argv[]){
 		printf("Il faut quelque chose de ce type pour utiliser les commandes : %s YEAR_DATA ou AGE_DATA ou CRASH_DATA ou place fichier.csv \n", argv[0]);
 		return 1;
 	}
-	char *fichier = argv[argc-1];		//le fichier csv est toujours le dernier argument
+	char *fichier = argv[argc-1];		
 	int i;
 	for (i = 1; i < argc-1; i++){
 		if (strcmp(argv[i], "YEAR_DATA") == 0){
-			tabinfos(fichier);		//fichier annee
+			tabinfos(fichier);		
 		}
 		else if (strcmp(argv[i], "AGE_DATA") == 0){
-			run_age_data(fichier);		//fichier age
+			run_age_data(fichier);		
 		}
 		else if (strcmp(argv[i], "CRASH_DATA") == 0){
-			run_crash_data(fichier);	//crash data
+			run_crash_data(fichier);	
 		}
 		else if (strcmp(argv[i], "place") == 0){
-			run_place_du_mort(fichier);	//place du mort
+			run_place_du_mort(fichier);	
 		}
 		else{
 			printf("Mode inconnu : %s \n", argv[i]);
