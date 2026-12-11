@@ -14,5 +14,6 @@ typedef struct{
 
 int max(int a, int b);
 void initialiser_tab(Yeardata *tab);
-int tabinfos();
+int tabinfos(char *chemin_csv);
+void pire_meilleure_annee(Yeardata *tab);
 #endif
