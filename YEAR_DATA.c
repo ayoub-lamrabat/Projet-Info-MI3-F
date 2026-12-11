@@ -78,6 +78,10 @@ int tabinfos(char *chemin_csv){
 	int coliden ;
 	FILE * f = NULL ;
 	f = fopen(chemin_csv, "r");
+	if (f == NULL) {
+		fprintf(stderr, "Erreur : impossible d'ouvrir '%s'\n", chemin_csv);
+		return 1;
+	}
 	Yeardata tab [NB_ANNEE];
 	initialiser_tab(tab) ;
 	char ligne[256] ;
