@@ -25,19 +25,10 @@ Pour supprimer les fichiers créés : `make clean`
 
 ## Lancer
 
-On donne le mode puis le fichier csv :
+On donne le ./crashTech puis le fichier csv :
 
 ```
-./crashTech YEAR_DATA data.csv
-./crashTech AGE_DATA data.csv
-./crashTech CRASH_DATA data.csv
-./crashTech place data.csv
-```
-
-On peut mettre plusieurs modes à la suite, le fichier csv est toujours le dernier argument :
-
-```
-./crashTech YEAR_DATA AGE_DATA CRASH_DATA place data.csv
+./crashTech data.csv
 ```
 
 ## Les modes
