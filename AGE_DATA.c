@@ -1,10 +1,23 @@
+/*
+ * AGE_DATA.c
+ * Construit une "pyramide des âges" des victimes d'accidents à partir du CSV
+ *
+ * Principe général :
+ *   1. L'utilisateur choisit un genre, un type d'usager et un âge à surligner
+ *   2. Le fichier CSV est lu ligne par ligne ; pour chaque victime on calcule
+ *      son âge (année de l'accident - année de naissance)
+ *   3. Les victimes sont comptées dans une liste chaînée triée par âge
+ *      (un maillon par âge rencontré, contenant tous les compteurs)
+ *   4. La liste est affichée sous forme d'histogramme en mode texte
+ *      (une ligne par âge, avec des '#' proportionnels au pourcentage)
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include "AGE_DATA.h"
 
 #define TAILLE_LIGNE 512
 #define AGE_MAX 120
-
+//creation d'un nouveau chainon et l'initialise 
 static Chainon *creation_chainon(char age) {
     Chainon *c = malloc(sizeof(Chainon));
     if (c == NULL) {
@@ -26,7 +39,7 @@ static Chainon *creation_chainon(char age) {
     c->suivant = NULL;
     return c;
 }
-
+//insere le chainon dans la liste chainnée trié 
 static Chainon *inserer_trie(Chainon *tete, Chainon *nouveau) {
     if (tete == NULL || nouveau->valeur.age < tete->valeur.age) {
         nouveau->suivant = tete;
@@ -42,7 +55,7 @@ static Chainon *inserer_trie(Chainon *tete, Chainon *nouveau) {
     courant->suivant = nouveau;
     return tete;
 }
-
+//ajoute les information recupéré dans le fichier a nos parametre de la structure valeur 
 static void ajouter_info(Chainon *c, int type, int genre) {
     if (c == NULL) {
         return;
@@ -67,7 +80,7 @@ static void ajouter_info(Chainon *c, int type, int genre) {
     }
 }
 
-
+// libère un chainon 
 static void liberer_liste(Chainon *tete) {
     while (tete != NULL) {
         Chainon *suivant = tete->suivant;
@@ -75,7 +88,7 @@ static void liberer_liste(Chainon *tete) {
         tete = suivant;
     }
 }
-
+// boucle permettant de demander d ecrire un nombre compris entre certaines valeurs
 static int lire_choix_borne( char *message, int min, int max) {
     int valeur;
     while (1) {
@@ -118,6 +131,8 @@ static int compter_filtre(StatsAge *s, int filtre_type, int filtre_genre) {
     }
     return total;
 }
+
+//permet de retourner le nb conducteurs, passager ,pieton ou autre en fonction des filtres 
 static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 	if(a == 1){
 		if(filtre_genre == 1){
@@ -181,14 +196,14 @@ static int somme_type_sur_filtre_genre(StatsAge* c,int a, int filtre_genre){
 }
 		
 		
-		
+//permet un affichage plus simple 		
 static char *libelle_genre(int g) {
     if (g == 0) return "TOUS";
     if (g == 1) return "HOMME";
     if (g == 2) return "FEMME";
     return "AUTRES";
 }
-
+// de meme que libelle genre 
 static char *libelle_type(int t) {
     if (t == 0) return "TOUS";
     if (t == 1) return "CONDUCTEUR"; 
@@ -196,12 +211,14 @@ static char *libelle_type(int t) {
     if (t == 3) return "PIETON";
     return "AUTRE";
 }
-
+//affiche la pyramide des ages 
 static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, int age_cible,int inconnue) {
+	//total des victimes 
     long total_global = 0;
     for (Chainon *c = tete; c != NULL; c = c->suivant) {
         total_global += compter_filtre(&c->valeur, filtre_type, filtre_genre);
     }
+	//prend en compte les victimes inconnue aussi
     int a= inconnue;
     total_global+= a;
     printf("\n====================================================================\n");
@@ -210,12 +227,12 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
     printf("Total filtre : %lu victimes\n", total_global);
     printf("Nombre de cas inconnue : %d victimes\n", inconnue);
     printf("====================================================================\n");
-
+	// si le total=0 alors aucxune victime ou pas de données
     if (total_global == 0) {
         printf("Aucune donnee correspondante pour ces filtres.\n");
         return;
     }
-
+	//permet l affichage des #
     for ( Chainon *c = tete; c != NULL; c = c->suivant) {
         int nb = compter_filtre(&c->valeur, filtre_type, filtre_genre);
         double pct = (100.0 * (double)nb) / (double)total_global;
@@ -223,13 +240,13 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
         if (barres > 80) {
             barres = 80;
         }
-
+		// met un '>' devant l'age que la personne demande
         char marqueur = ((int)c->valeur.age == age_cible) ? '>' : ' ';
         printf("%c Age %3d ans | %6d (%5.2f%%) | ", marqueur, c->valeur.age, nb, pct);
         for (int i = 0; i < barres; i++) {
             putchar('#');
         }
-
+		//Si le filtre type = 0 alors il faut afficher tt les types 
         if (filtre_type == 0) {
            int nb_cond = somme_type_sur_filtre_genre(&c->valeur, 1, filtre_genre);
            int nb_pass = somme_type_sur_filtre_genre(&c->valeur, 2, filtre_genre);
@@ -241,21 +258,22 @@ static void afficher_pyramide(Chainon *tete, int filtre_type, int filtre_genre, 
         putchar('\n');
     }
 }
-
+// fonction principale de AGE_DATA.c
 int run_age_data(char *chemin_csv) {
 
     int inconnue=0;
+	//pas de fichier a lire donc erreur 
     if (chemin_csv == NULL) {
         fprintf(stderr, "Erreur : chemin du fichier CSV manquant.\n");
         return -1;
     }
-
+	//ouverture du fichier
     FILE *f = fopen(chemin_csv, "r");
     if (f == NULL) {
         perror("Erreur lors de l'ouverture du fichier CSV");
         return -1;
     }
-
+	//demande les filtres et l age 
     int filtre_genre = lire_choix_borne(
         "\n====================================================================\n"
         "CHOISIR LE GENRE\n"
@@ -278,16 +296,16 @@ int run_age_data(char *chemin_csv) {
         "Votre choix : ",
         -1, AGE_MAX
     );
-
+	
     Chainon *pliste = NULL;
     char ligne[TAILLE_LIGNE];
- 
+ 	//ne pas lire la premiere ligne 
     if (fgets(ligne, sizeof(ligne), f) == NULL) {
         fprintf(stderr, "Erreur : fichier CSV vide ou illisible.\n");
         fclose(f);
         return -1;
     }
-
+	//boucle pour lire le fichier verifier l age et appelle les autres fonction pour remplir la liste chainnée 
     while (fgets(ligne, sizeof(ligne), f) != NULL) {
         int annee = 0;
         int type = 0;
@@ -337,7 +355,7 @@ int run_age_data(char *chemin_csv) {
     }
 
     fclose(f);
-
+	//affichage et libération de la memoire 
     afficher_pyramide(pliste, filtre_type, filtre_genre, age_cible,inconnue);
     liberer_liste(pliste);
 
