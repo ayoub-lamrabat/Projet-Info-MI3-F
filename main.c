@@ -5,6 +5,7 @@
 #include "AGE_DATA.h"
 #include "CRASH_DATA.h"
 #include "place.h"
+// permet de prendre nimporte quel fichier csv ecrit de la meme maniere 
 int main(int argc, char *argv[]){
 	if (argc < 3){
 		printf("Il faut quelque chose de ce type pour utiliser les commandes : %s YEAR_DATA ou AGE_DATA ou CRASH_DATA ou place fichier.csv \n", argv[0]);
