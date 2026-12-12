@@ -4,7 +4,17 @@ Projet de C, pré-ING2 CY Tech 2026-2027.
 Anthony TAILLARD, Ayoub LAMRABAT, Thomas PELLETIER
 
 Le programme lit le fichier csv des accidents de la route en France (2005-2024) et affiche des stats.
-
+## Contenu
+```
+YEAR_DATA.c
+YAER_DATA.H
+AGE_DATA.c
+AGE_DATA.h
+CRASH_DATA.c
+CRASH_DATA.h
+place.c
+place.h
+```
 ## Compiler
 
 ```
