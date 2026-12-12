@@ -1,6 +1,6 @@
 #ifndef AGE_DATA_H
 #define AGE_DATA_H
-
+//structure de toutes les stats par type et genre
 typedef struct {
     char age;
     int cond_homme;
@@ -22,7 +22,7 @@ typedef struct Chainon {
     struct Chainon *suivant;
 } Chainon;
 
-
+//fonction qui se retouve dans le main.c
 int run_age_data(char*chemin_csv);
 
 #endif
