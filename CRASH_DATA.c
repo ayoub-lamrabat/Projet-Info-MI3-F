@@ -1,4 +1,21 @@
-
+/*
+ * CRASH_DATA.c
+ * ------------
+ * Permet de consulter un accident précis (année + numéro d'accident) et d'afficher
+ * ses véhicules et les victimes de chaque véhicule.
+ *
+ * Organisation des données (en mémoire) :
+ *   - Un arbre AVL (arbre binaire de recherche équilibré) contient tous les accidents,
+ *     classés par une clé unique calculée à partir de l'année et du collision_id.
+ *   - Chaque accident (NoeudAccident) possède une liste chaînée de véhicules.
+ *   - Chaque véhicule (Vehicule) possède une liste chaînée de victimes.
+ *
+ * Déroulement :
+ *   1. Lecture du CSV et construction de l'arbre (charger_fichier).
+ *   2. Menu interactif : l'utilisateur saisit année + numéro, l'accident est cherché
+ *      dans l'arbre puis affiché (menu_consultation).
+ *   3. Libération de toute la mémoire.
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,7 +30,7 @@
 #define MULTIPLICATEUR_ANNEE 100000000
 
 
-
+//cherche si un vehicule existe si il n'existe pas il est créé et ajouté a la fin de la liste des vehicules 
 static Vehicule *trouver_ou_creer_vehicule(NoeudAccident *acc, char *id, int trajet) {
     Vehicule *courant = acc->vehicules;
     Vehicule *dernier = NULL;
@@ -48,7 +65,7 @@ static Vehicule *trouver_ou_creer_vehicule(NoeudAccident *acc, char *id, int tra
     return nouveau;
 }
 
-
+//crée une victime et l ajoute a la fin de la liste des victimes d'un vehicule 
 static int ajouter_victime(Vehicule *v, int age, int type, int genre, int gravite) {
     Victime *nouvelle = malloc(sizeof(Victime));
     if (nouvelle == NULL) {
@@ -74,7 +91,7 @@ static int ajouter_victime(Vehicule *v, int age, int type, int genre, int gravit
 
 
 
-
+//hauteur d'un noeud 
 static int hauteur(NoeudAccident *n) {
     if (n == NULL) {
         return 0;
@@ -82,7 +99,7 @@ static int hauteur(NoeudAccident *n) {
     return n->hauteur;
 }
 
-
+//met a jour la hauteur d'un noeud 
 static void maj_hauteur(NoeudAccident *n) {
     int hg = hauteur(n->gauche);
     int hd = hauteur(n->droit);
@@ -92,7 +109,7 @@ static void maj_hauteur(NoeudAccident *n) {
         n->hauteur = 1 + hd;
     }
 }
-
+//permet une rotation droite de l arbre pour le reequilibrer 
 static NoeudAccident *rotation_droite(NoeudAccident *y) {
     NoeudAccident *x = y->gauche;
     y->gauche = x->droit;
@@ -102,6 +119,7 @@ static NoeudAccident *rotation_droite(NoeudAccident *y) {
     return x;
 }
 
+//permet une rotation gauche de l arbre pour le reequilibrer 
 static NoeudAccident *rotation_gauche(NoeudAccident *x) {
     NoeudAccident *y = x->droit;
     x->droit = y->gauche;
@@ -111,7 +129,7 @@ static NoeudAccident *rotation_gauche(NoeudAccident *x) {
     return y;
 }
 
-
+//equilibre un arbre avec les fonctions hauteur rotation gauche et droite et retourne l arbre 
 static NoeudAccident *equilibrer(NoeudAccident *n) {
     maj_hauteur(n);
     int desequilibre = hauteur(n->gauche) - hauteur(n->droit);
@@ -132,7 +150,7 @@ static NoeudAccident *equilibrer(NoeudAccident *n) {
     }
     return n;
 }
-
+//crée un noeud et l'initialise 
 static NoeudAccident *creer_noeud( long long cle) {
     NoeudAccident *n = malloc(sizeof(NoeudAccident));
     if (n == NULL) {
@@ -146,7 +164,7 @@ static NoeudAccident *creer_noeud( long long cle) {
     return n;
 }
 
-
+//insertion d un noeud dans un avl puis l equilibre si besoin 
 static NoeudAccident *avl_inserer(NoeudAccident *racine,  long long cle, NoeudAccident **resultat) {
     if (racine == NULL) {
         *resultat = creer_noeud(cle);
@@ -167,7 +185,7 @@ static NoeudAccident *avl_inserer(NoeudAccident *racine,  long long cle, NoeudAc
     return equilibrer(racine);
 }
 
-
+recherche la cle dans un avl 
 static NoeudAccident *avl_rechercher(NoeudAccident *n,  long long cle) {
     while (n != NULL) {
         if (cle == n->cle) {
@@ -182,7 +200,7 @@ static NoeudAccident *avl_rechercher(NoeudAccident *n,  long long cle) {
     return NULL;
 }
 
-
+//libre la memoire de l'arbre pour chaque noeud ses victimes, ses vehivcules puis le noeud lui meme 
 static void liberer_arbre(NoeudAccident *n) {
     if (n == NULL) {
         return;
@@ -207,7 +225,7 @@ static void liberer_arbre(NoeudAccident *n) {
 }
 
 
-
+// regarde le fichier et remplit l AVL avec ce que l on a besoin retourne -1 si erreur 
 static int charger_fichier(FILE *f, NoeudAccident **racine) {
     char ligne[TAILLE_LIGNE];
     int num_ligne = 1;
@@ -275,7 +293,7 @@ static int charger_fichier(FILE *f, NoeudAccident **racine) {
 }
 
 
-
+//pour un affichage plus simple 
 static char *libelle_trajet(int t) {
     if (t == 1) return "Domicile - travail";
     if (t == 2) return "Domicile - ecole";
@@ -285,20 +303,20 @@ static char *libelle_trajet(int t) {
     if (t >= 6) return "Autre";
     return "Non renseigne";
 }
-
+//pour un affichage plus simple 
 static char *libelle_type(int t) {
     if (t == 1) return "Conducteur";
     if (t == 2) return "Passager";
     if (t == 3) return "Pieton";
     return "Autre";
 }
-
+//pour un affichage plus simple 
 static char *libelle_genre(int g) {
     if (g == 1) return "Homme";
     if (g == 2) return "Femme";
     return "Autre / non releve";
 }
-
+//pour un affichage plus simple 
 static char *libelle_gravite(int g) {
     if (g == 1) return "Indemne";
     if (g == 2) return "Tue";
@@ -307,7 +325,7 @@ static char *libelle_gravite(int g) {
     return "Inconnue";
 }
 
-
+//fonction qui affiche l accident 
 static void afficher_accident(NoeudAccident *acc, int annee, int id_collision) {
     int nb_vehicules = 0;
     int nb_victimes = 0;
@@ -341,7 +359,7 @@ static void afficher_accident(NoeudAccident *acc, int annee, int id_collision) {
         }
     }
 }
-
+//lit le choix que la personne rentre et si c est pas dans les valeur attendue alors il redemande 
 
 static int lire_choix_borne(char *message, int min, int max) {
     int valeur;
@@ -361,7 +379,7 @@ static int lire_choix_borne(char *message, int min, int max) {
         printf("Entree invalide. Veuillez saisir un entier entre %d et %d.\n", min, max);
     }
 }
-
+// demande le numero de l accident et l année 
 static void menu_consultation(NoeudAccident *racine) {
     printf("\n====================================================================\n");
     printf("CONSULTATION D'UN ACCIDENT\n");
@@ -394,19 +412,20 @@ static void menu_consultation(NoeudAccident *racine) {
     printf("\nFin de la consultation.\n");
 }
 
-
+//fontion principale de CRASH_DATA.c
 int run_crash_data(char *chemin_csv) {
+    //verification que le fichier est bien la 
     if (chemin_csv == NULL) {
         fprintf(stderr, "Erreur : chemin du fichier CSV manquant.\n");
         return -1;
     }
-
+    //ouvre le fichier 
     FILE *f = fopen(chemin_csv, "r");
     if (f == NULL) {
         perror("Erreur lors de l'ouverture du fichier CSV");
         return -1;
     }
-
+    //prend le fichier le lit et remplit l AVL
     NoeudAccident *racine = NULL;
     if (charger_fichier(f, &racine) != 0) {
         fclose(f);
@@ -418,7 +437,7 @@ int run_crash_data(char *chemin_csv) {
         fprintf(stderr, "Erreur : le fichier CSV ne contient aucun accident.\n");
         return -1;
     }
-
+    // demande les infos pour la consultation 
     menu_consultation(racine);
 
     liberer_arbre(racine);
