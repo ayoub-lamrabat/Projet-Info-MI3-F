@@ -14,8 +14,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "AGE_DATA.h"
-
+//taille maximum d'une ligne que l on va prendre 
 #define TAILLE_LIGNE 512
+//age maximum que l on prend 
 #define AGE_MAX 120
 //creation d'un nouveau chainon et l'initialise 
 static Chainon *creation_chainon(char age) {
