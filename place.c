@@ -5,13 +5,13 @@
 #define TAILLE_LIGNE 512
 #define GRAVITE_TUE 2
 #define PLACE_PASSAGER_AVANT 2
-
+//fonction principale de place.c
 int run_place_du_mort(char *chemin_csv) {
 	if (chemin_csv == NULL) {
 	printf("Erreur : chemin du fichier CSV manquant.\n");
 	return -1;
 	}
-
+	//ouvre le fichier 
 	FILE *f = fopen(chemin_csv, "r");
 	if (f == NULL) {
 	printf("Erreur : impossible d'ouvrir le fichier CSV '%s'.\n", chemin_csv);
@@ -20,7 +20,7 @@ int run_place_du_mort(char *chemin_csv) {
 
     char ligne[TAILLE_LIGNE];
 
-    
+    //ne prend pas la premiere ligne 
     if (fgets(ligne, sizeof(ligne), f) == NULL) {
         printf("Erreur : fichier CSV vide ou illisible.\n");
         fclose(f);
@@ -29,7 +29,7 @@ int run_place_du_mort(char *chemin_csv) {
 
     int total_morts = 0;
     int morts_passager_avant = 0;
-
+	//recupere les données ligne par ligne 
     while (fgets(ligne, sizeof(ligne), f) != NULL) {
         int place = 0;
         int gravite = 0;
@@ -38,7 +38,7 @@ int run_place_du_mort(char *chemin_csv) {
         if (sscanf(ligne, "%*d;%*[^;];%*[^;];%d;%*d;%d", &place, &gravite) != 2) {
             continue;
         }
-
+	
         if (gravite == GRAVITE_TUE) {
             total_morts++;
             if (place == PLACE_PASSAGER_AVANT) {
@@ -48,7 +48,7 @@ int run_place_du_mort(char *chemin_csv) {
     }
 
     fclose(f);
-
+	//affiche les infos de la place du mort et affiche le pourcentage de passager avant mort 
     printf("\n====================================================================\n");
     printf("PLACE DU MORT\n");
     printf("====================================================================\n");
