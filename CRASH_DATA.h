@@ -4,7 +4,7 @@
 #define TAILLE_ID_VEHICULE 7
 #define AGE_INCONNU 255
 
-
+//structure de la victime 
 typedef struct Victime {
     int age;     
     int type;    
@@ -13,7 +13,7 @@ typedef struct Victime {
     struct Victime *suivant;
 } Victime;
 
-
+// structure du vehicule 
 typedef struct Vehicule {
     char id[TAILLE_ID_VEHICULE]; 
     int trajet;          
@@ -21,7 +21,7 @@ typedef struct Vehicule {
     struct Vehicule *suivant;
 } Vehicule;
 
-
+//structure d'un noeud de l AVL
 typedef struct NoeudAccident {
     long long cle;
     struct NoeudAccident *gauche;
@@ -30,7 +30,7 @@ typedef struct NoeudAccident {
     int hauteur;         
 } NoeudAccident;
 
-
+//fonction qui sera dans le main 
 int run_crash_data(char *chemin_csv);
 
 #endif
