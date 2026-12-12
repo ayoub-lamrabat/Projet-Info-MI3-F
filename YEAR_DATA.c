@@ -7,7 +7,7 @@
 #define NB_ANNEE 20
 #define PREMIERE_ANNEE 2005
 
-
+//initialise le tableau
 void initialiser_tab(Yeardata *tab){
 	for(int i=0;i<NB_ANNEE;i++){
 		tab[i].nb_accident=0;
@@ -17,10 +17,11 @@ void initialiser_tab(Yeardata *tab){
 		tab[i].blesse_leger=0;
 		}
 	}
+//fonction pour faire le max entre 2 valeurs
 int max(int a, int b){
 	return (a>b) ? a : b ;
 }
-
+// permet de savoir quelle est la pire année et la meilleur en fonction de chaque gravité ou du nombre de mort 
 void pire_meilleure_annee(Yeardata *tab){
 	int pire_acc=0, meil_acc=0;
 	int pire_tues=0, meil_tues=0;
@@ -70,7 +71,7 @@ void pire_meilleure_annee(Yeardata *tab){
 	printf(" Pire annee : %d (%d indemnes)\n", PREMIERE_ANNEE+pire_indem, tab[pire_indem].indemnes);
 	printf(" Meilleure annee : %d (%d indemnes)\n", PREMIERE_ANNEE+meil_indem, tab[meil_indem].indemnes);
 }
-
+//fonction principale de YEAR_DATA.c 
 int tabinfos(char *chemin_csv){
 	int annee ;
 	int anneechoix ;
@@ -82,11 +83,13 @@ int tabinfos(char *chemin_csv){
 		fprintf(stderr, "Erreur : impossible d'ouvrir '%s'\n", chemin_csv);
 		return 1;
 	}
+	//initialise le tab 
 	Yeardata tab [NB_ANNEE];
 	initialiser_tab(tab) ;
 	char ligne[256] ;
+	//ne prend pas la premiere ligne 
 	fgets(ligne, sizeof (ligne),f) ;
-
+	//recupere les informations et les range dans le tab par age 
 	while(fgets(ligne, sizeof(ligne), f) !=NULL){
 	if (sscanf(ligne, "%d;%d;%*[^;];%*d;%*d;%d",&annee, &coliden, &severite ) != 3 || (severite != 1 && severite !=2 && severite != 3 && severite != 4)){
 	continue ;
@@ -111,7 +114,7 @@ int tabinfos(char *chemin_csv){
 	}
 	}
 	
-	
+	//demande l année avec une boucle 
 	printf("==================================================================== \n");
 	printf("CHOISIR UNE ANNEE ENTRE 2005 ET 2024 : \n");
 	printf("==================================================================== \n");
@@ -125,6 +128,7 @@ int tabinfos(char *chemin_csv){
 		while ((z = getchar()) != '\n' && z != EOF) {}
 		printf("CHOISIR UNE ANNEE ENTRE 2005 ET 2024 : \n");
 	}
+	//trouve la position dans le tableau et afiche les données de cette année 
 	int pos = anneechoix - 2005;
 	printf("nombre accident sur l annee %d : %d \n ", anneechoix ,tab[pos].nb_accident);
 	printf("nombre d indemnes sur l annee %d : %d \n", anneechoix ,tab[pos].indemnes);
@@ -132,6 +136,7 @@ int tabinfos(char *chemin_csv){
 	printf("nombre de blesse grave sur l annee %d : %d \n", anneechoix ,tab[pos].blesse_grave);
 	printf("nombre de blesse leger sur l annee %d : %d \n", anneechoix ,tab[pos].blesse_leger);
 int rep;
+	//demande a la personne si elle veut savoir la pire et la meilleur annee pour tout 
 do{
 	printf("\nVoulez-vous afficher la pire et la meilleure annee ? (1 = oui, 0 = non) : ");
 	if(scanf("%d", &rep) != 1){
