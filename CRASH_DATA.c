@@ -185,7 +185,7 @@ static NoeudAccident *avl_inserer(NoeudAccident *racine,  long long cle, NoeudAc
     return equilibrer(racine);
 }
 
-recherche la cle dans un avl 
+//recherche la cle dans un avl 
 static NoeudAccident *avl_rechercher(NoeudAccident *n,  long long cle) {
     while (n != NULL) {
         if (cle == n->cle) {
